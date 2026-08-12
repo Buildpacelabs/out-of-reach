@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Out of reach</title>
+<meta name="description" content="A letter, written from the outside in a day, with no access. Some of it is wrong.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Out of reach">
+<meta property="og:description" content="Free to start is not the same as free to find.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://out-of-reach.vercel.app/">
+<meta property="og:image" content="https://out-of-reach.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Out of reach. Free to start is not the same as free to find.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://out-of-reach.vercel.app/og.png">
+<meta name="theme-color" content="#021714">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23021714'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23EAFFAB' stroke-width='2.4'/><path d='M6 26 L26 6' stroke='%23EAFFAB' stroke-width='2.4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#021714; --deep:#01100E; --ink2:#02241F; --mid:#1B4B44;
+ --paper:#F5F6F1; --white:#fff;
+ --lime:#EAFFAB; --mint:#D4EAC6; --olive:#99BD66;
+ --cream:#E7F0E4; --mute:#8FA394;
+ --line:rgba(2,23,20,.12); --line-d:rgba(231,240,228,.15);
+ --grad:linear-gradient(166deg,#021714 0%,#02241F 52%,#1B4B44 100%);
+ --grad-lime:linear-gradient(138deg,#EAFFAB 0%,#C9E88F 100%);
+ --serif:'Playfair Display',Georgia,serif;
+ --sans:'Poppins',system-ui,-apple-system,sans-serif;
+ --gut:clamp(18px,4.5vw,64px);
+ --ez:cubic-bezier(.2,.75,.25,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:var(--sans);font-weight:400;
+ font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--lime);color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
+
+/* TYPE — five levels */
+.lab{font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.26em;
+ text-transform:uppercase;color:var(--mid)}
+.dark .lab,.deep .lab,.grad .lab{color:var(--lime)}
+.kick{font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
+h1,h2,h3,.num,.big,.vsn{font-family:var(--serif);font-weight:700}
+h1{font-size:clamp(2.7rem,7.2vw,5.3rem);line-height:.96;letter-spacing:-.015em}
+h2{font-size:clamp(1.9rem,5vw,3.5rem);line-height:1.03;letter-spacing:-.01em}
+h3{font-size:clamp(1.2rem,3vw,1.85rem);line-height:1.14}
+.lede{font-weight:300;font-size:clamp(1.05rem,2.1vw,1.35rem);line-height:1.5;max-width:42ch}
+p{max-width:62ch}
+.g{color:var(--olive)}
+.dark .g,.deep .g,.grad .g{color:var(--lime)}
+mark{background:linear-gradient(180deg,transparent 60%,var(--lime) 60%);color:inherit;padding:0 .08em}
+b,strong{font-weight:500}
+samp{font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--ink);
+ background:var(--paper);border:1px solid var(--line);padding:1px 5px;overflow-wrap:anywhere}
+.dark samp,.deep samp,.grad samp{background:rgba(255,255,255,.07);border-color:var(--line-d);color:var(--cream)}
+
+/* SHELL */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad-lime);z-index:99;transition:width .1s linear}
+#dots{position:fixed;right:2px;top:50%;transform:translateY(-50%);z-index:90;display:none;flex-direction:column}
+@media(min-width:1080px){#dots{display:flex}}
+#dots a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+ -webkit-tap-highlight-color:transparent}
+#dots a::before{content:'';width:8px;height:8px;border:1.5px solid var(--mute);
+ border-radius:50%;transition:all .3s var(--ez)}
+#dots a.on::before{background:var(--olive);border-color:var(--olive);transform:scale(1.4)}
+#dots a:hover::before{border-color:var(--olive)}
+#dots a:focus-visible{outline:2px solid var(--olive);outline-offset:-6px}
+section{position:relative}
+.pad{padding:clamp(58px,10vh,124px) 0}
+.dark{background:var(--ink);color:var(--cream);isolation:isolate}
+.deep{background:var(--deep);color:var(--cream);isolation:isolate}
+.grad{background:var(--grad);color:var(--cream);isolation:isolate}
+.paper{background:var(--paper)}
+.dark h2,.deep h2,.grad h2,.dark h3,.deep h3,.grad h3{color:var(--cream)}
+.dark .lede,.deep .lede,.grad .lede{color:var(--mute)}
+.lamp{position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(440px circle at var(--mx,50%) var(--my,40%),rgba(234,255,171,.10),transparent 62%)}
+.dark>.wrap,.deep>.wrap,.grad>.wrap{position:relative;z-index:1}
+.hair{height:1px;background:var(--olive);transform:scaleX(0);transform-origin:left;
+ transition:transform .55s var(--ez);margin:clamp(20px,3vw,30px) 0}
+.hair.in{transform:scaleX(1)}
+.dark .hair,.deep .hair,.grad .hair{background:var(--line-d)}
+
+/* HERO */
+#top{padding:clamp(28px,4vh,44px) 0 clamp(46px,7vh,80px)}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:clamp(18px,3vh,28px)}
+.parcel{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--olive);
+ padding:clamp(16px,2.6vw,24px);max-width:60ch}
+.hero-sub{margin-top:clamp(16px,2.2vw,22px);display:grid;gap:18px}
+@media(min-width:880px){.hero-sub{grid-template-columns:1.02fr .98fr;gap:44px;align-items:start}}
+
+/* THEIR SENTENCE */
+.said{border-left:3px solid var(--lime);padding:clamp(14px,2.4vw,22px) clamp(16px,2.6vw,26px);
+ background:rgba(255,255,255,.05);margin-top:clamp(22px,3.4vw,32px);max-width:64ch}
+.said p{font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,2.9vw,1.75rem);
+ line-height:1.32;color:var(--cream);max-width:none}
+.said .attr{font-family:var(--sans);font-weight:400;font-size:11.5px;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--mute);margin-top:14px}
+
+/* THE BOX */
+.deal{margin-top:clamp(18px,2.4vw,24px);border:1.5px solid var(--ink);background:var(--white)}
+.deal-hd{background:var(--ink);color:var(--cream);padding:12px 18px;font-weight:500;font-size:10.5px;
+ letter-spacing:.24em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.deal-hd em{font-style:normal;color:var(--lime)}
+.deal-grid{display:grid}
+@media(min-width:720px){.deal-grid{grid-template-columns:1fr 1fr}}
+.dc{padding:clamp(16px,2.4vw,22px)}
+.dc+.dc{border-top:1px solid var(--line)}
+@media(min-width:720px){.dc+.dc{border-top:0;border-left:1px solid var(--line)}}
+.dc .n{font-weight:500;font-size:10.5px;letter-spacing:.22em;color:var(--mid);margin-bottom:10px}
+.dc p{font-size:14.5px;line-height:1.55;color:var(--mid);margin-top:9px;max-width:34ch}
+.terms{border-top:1.5px solid var(--ink);padding:clamp(16px,2.6vw,22px);background:var(--paper)}
+.terms p{font-size:15px;max-width:62ch}
+.terms p+p{margin-top:7px}
+
+/* RECEIPT */
+.stock{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+ background:rgba(234,255,171,.20);border:1px solid rgba(234,255,171,.20);margin-top:clamp(26px,4vw,40px)}
+@media(min-width:820px){.stock{grid-template-columns:repeat(3,1fr)}}
+.cell{background:var(--ink);padding:clamp(16px,2.6vw,28px);min-height:clamp(132px,16vw,182px);
+ display:flex;flex-direction:column;justify-content:space-between;transition:background .28s var(--ez),box-shadow .28s var(--ez)}
+.cell:hover{background:#04211C;box-shadow:inset 0 0 0 1px var(--lime)}
+.cell .num{font-size:clamp(2.4rem,7vw,4.6rem);line-height:.84;letter-spacing:-.03em;
+ color:var(--lime);font-variant-numeric:tabular-nums}
+.cell .cap{font-size:11.5px;line-height:1.5;color:var(--mute);margin-top:14px}
+.cell .cap b{color:var(--cream)}
+
+/* RANK TABLE */
+.tw{margin-top:clamp(24px,4vw,36px);overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--white)}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:top}
+th{font-weight:500;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);background:var(--paper)}
+td:first-child{font-weight:500}
+tr:last-child td{border-bottom:0}
+td .who{color:var(--mid);font-size:12.5px}
+.stamp{margin-top:11px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.vs{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+ border:1px solid var(--line);margin-top:clamp(22px,3.4vw,32px)}
+@media(min-width:820px){.vs{grid-template-columns:repeat(4,1fr)}}
+.vsc{background:var(--white);padding:clamp(15px,2.4vw,24px);display:flex;flex-direction:column;gap:9px}
+.vsc:nth-child(even){background:var(--paper)}
+.vsn{font-size:clamp(2rem,5.2vw,3.2rem);line-height:.88;color:var(--mid);font-variant-numeric:tabular-nums}
+.vst{font-size:11.5px;line-height:1.5;color:var(--mid)}
+
+/* ITEMS */
+.items{display:grid;gap:clamp(14px,2.2vw,20px);margin-top:clamp(24px,4vw,38px)}
+@media(min-width:760px){.items{grid-template-columns:1fr 1fr}}
+.item{border:1px solid var(--line);background:var(--white);transition:transform .3s var(--ez),box-shadow .3s var(--ez)}
+.item:nth-child(even){background:var(--paper)}
+.item:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(2,23,20,.10)}
+.item .in{padding:clamp(18px,3vw,28px)}
+.item .sub{margin-top:9px;font-size:14.5px;color:var(--mid);max-width:52ch}
+.arrow{margin-top:16px;padding:12px 15px;background:var(--ink);color:var(--cream);font-size:14.5px;
+ line-height:1.5;display:flex;gap:10px;max-width:58ch}
+.arrow span:first-child{color:var(--lime);flex:0 0 auto}
+
+/* DISCLOSURE */
+details{margin-top:14px}
+details>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;
+ font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+ padding:14px 0;min-height:44px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:'+';display:inline-flex;align-items:center;justify-content:center;
+ width:20px;height:20px;background:var(--ink);color:var(--lime);flex:0 0 auto;font-size:13px}
+details[open]>summary::before{content:'\2212'}
+details>summary:hover{color:var(--mid)}
+.dark details>summary,.deep details>summary,.grad details>summary{color:var(--cream)}
+.dark details>summary::before,.deep details>summary::before,.grad details>summary::before{background:var(--lime);color:var(--ink)}
+.case{border-left:2px solid var(--olive);padding-left:clamp(14px,2.2vw,20px);margin-top:2px}
+.case p{font-size:15px;line-height:1.68;color:var(--mid);max-width:60ch}
+.case p+p{margin-top:12px}
+.dark .case p,.deep .case p,.grad .case p{color:var(--mute)}
+details.ev>summary{color:var(--mid);font-weight:400;letter-spacing:.18em}
+details.ev>summary::before{content:'i';background:transparent;border:1px solid var(--mid);
+ color:var(--mid);font-family:var(--serif);font-size:12px}
+details.ev[open]>summary::before{background:var(--olive);border-color:var(--olive);color:var(--ink)}
+.dark details.ev>summary,.deep details.ev>summary,.grad details.ev>summary{color:var(--mute)}
+.dark details.ev>summary::before,.deep details.ev>summary::before,.grad details.ev>summary::before{
+ border-color:var(--mute);color:var(--mute)}
+.note{border:1px solid var(--line);background:var(--paper);max-width:72ch;overflow:hidden;margin-top:2px}
+.dark .note,.deep .note,.grad .note{background:rgba(255,255,255,.05);border-color:var(--line-d)}
+.note dl{padding:clamp(15px,2.2vw,20px);padding-bottom:0}
+.note dt{font-weight:500;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:6px}
+.note dd{margin:0 0 15px;font-size:13.5px;line-height:1.62;color:var(--mid)}
+.dark .note dt,.deep .note dt,.grad .note dt,.dark .note dd,.deep .note dd,.grad .note dd{color:var(--mute)}
+.note dd em{font-style:normal;font-weight:500;color:var(--ink)}
+.dark .note dd em,.deep .note dd em,.grad .note dd em{color:var(--cream)}
+.assume{background:var(--lime);padding:clamp(15px,2.2vw,20px)}
+.assume dt{color:var(--ink)!important;margin-bottom:7px}
+.assume dd{color:var(--ink)!important;font-size:14.5px;margin:0}
+.assume dd em{color:var(--ink)!important;border-bottom:2px solid rgba(2,23,20,.35)}
+.assume samp{background:rgba(255,255,255,.5);border-color:rgba(2,23,20,.2);color:var(--ink)}
+
+/* FAULTS */
+.faults{margin-top:clamp(24px,4vw,38px);display:grid;gap:1px;background:var(--line-d);border:1px solid var(--line-d)}
+.fault{background:var(--deep);padding:clamp(16px,2.6vw,24px);display:grid;gap:5px 20px}
+@media(min-width:680px){.fault{grid-template-columns:48px 1fr}}
+.fault .n{font-weight:500;font-size:12px;letter-spacing:.1em;color:var(--lime)}
+.fault h3{font-size:clamp(1.02rem,2.2vw,1.3rem)}
+.fault p{font-size:14.5px;color:var(--mute);margin-top:5px;max-width:58ch}
+.fault.hot{border-left:4px solid var(--lime);background:#0A1408}
+
+/* CTA */
+.picks{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 15px}
+.pick{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;text-decoration:none;
+ background:var(--ink);color:var(--cream);font-weight:500;font-size:11.5px;letter-spacing:.14em;
+ text-transform:uppercase;border:1px solid var(--ink);transition:all .2s var(--ez);
+ -webkit-tap-highlight-color:transparent}
+.pick:hover{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:translateY(-2px)}
+.pick:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.pick.ghost{background:transparent;color:var(--ink)}
+.pick.ghost:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+footer{background:var(--ink);color:var(--mute);padding:clamp(40px,7vh,76px) 0 56px;font-size:14px}
+footer .big{font-size:clamp(1.9rem,6vw,3.8rem);color:var(--cream);line-height:.98;margin-bottom:18px}
+footer a{color:var(--lime)}
+footer p{margin-top:7px;max-width:64ch}
+
+/* MOTION */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .38s var(--ez),transform .38s var(--ez)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}.hair{transform:none}.lamp{display:none}
+ .item:hover,.pick:hover{transform:none}
+}
+@media(hover:none),(pointer:coarse){.lamp{display:none}}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}.hair{transform:scaleX(1)}</style></noscript>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="dots" aria-label="Sections">
+ <a href="#top" class="on" aria-label="Top"></a>
+ <a href="#said" aria-label="Said"></a>
+ <a href="#asked" aria-label="Asked"></a>
+ <a href="#free" aria-label="Free"></a>
+ <a href="#wrong" aria-label="Wrong"></a>
+ <a href="#reply" aria-label="Reply"></a>
+</nav>
+
+<!-- 00 -->
+<section id="top">
+<div class="wrap">
+ <p class="eyebrow lab">A LETTER FROM ARYAN SINGH &nbsp;&middot;&nbsp; 13 AUGUST 2026</p>
+
+ <h1 class="rv">You made it free to start. You never made it free to <span class="g">find</span>.</h1>
+
+ <div class="hero-sub">
+  <p class="lede rv">You wrote the clearest explanation of why this matters that I have read. It is 664 words long and it lives on an App Store listing.</p>
+  <div class="parcel rv">
+   <p>You are SEBI-registered and fee-only. The argument in that listing is better than anything your competitors have published.</p>
+   <p style="margin-top:9px">I am not here to fix your product.</p>
+  </div>
+ </div>
+
+ <div class="deal rv">
+  <div class="deal-hd"><span>What I do</span><span><em>Two halves of one job.</em></span></div>
+  <div class="deal-grid">
+   <div class="dc"><p class="n">01</p><h3>Tech</h3>
+    <p>Whatever the thing needs built. Tools, apps, systems, the plumbing underneath.</p></div>
+   <div class="dc"><p class="n">02</p><h3>Brand</h3>
+    <p>How it looks, how it reads, and whether anyone ever finds it.</p></div>
+  </div>
+  <div class="terms">
+   <p><b>The first thing is free.</b></p>
+   <p>One thing, two weeks, no invoice. If it does not work you have lost nothing and I have lost a fortnight.</p>
+  </div>
+ </div>
+
+ <details class="ev"><summary>Why I wrote this</summary>
+ <div class="note"><dl>
+  <dt>What I did</dt><dd>I spent my fintech years at Recur Club, so I have some feeling for how hard the regulated half of this is. I read your App Store listing before I read your website, and the second read is the only reason this page exists. <em>Nobody asked me to write it and nobody is paying me to.</em> A year ago this week you put this in front of real people. I would like to help you put it in front of everyone else.</dd>
+  <dt>Source</dt><dd>Your App Store listing for <samp>id6746444901</samp> and your six live URLs, all read 12 and 13 August 2026.</dd>
+  <div class="assume"><dl><dt>What I&rsquo;m assuming</dt><dd>That an unsolicited page from a stranger reads as interest rather than as a cold pitch. <em>If it does not, say so and I will go away quietly</em> &mdash; and everything I counted below is still yours to keep.</dd></dl></div>
+ </dl></div></details>
+
+ <details class="ev"><summary>Your colours, and the one I left alone</summary>
+ <div class="note"><dl>
+  <dt>What I saw</dt><dd>Read from computed styles on <samp>finny.club</samp> in a browser, weighted by painted area: <samp>#021714</samp>, <samp>#1B4B44</samp>, paper <samp>#F5F6F1</samp>, and the accents <samp>#D4EAC6</samp> and <samp>#EAFFAB</samp>. Poppins and Playfair Display. A codepoint census of your typed text returned <samp>U+2026</samp> five times &mdash; the ellipsis in <samp>Survive&hellip; Secure&hellip; Aspire&hellip; Dream</samp>. Sampled from your app icon PNG: <samp>#00A991</samp> at 90.57% of that file&rsquo;s opaque pixels.</dd>
+  <dt>What I did</dt><dd>Built this in your greens and your two typefaces, because a letter about your brand should look like it belongs to your world. Then I drew one line. <em>Your mark teal is used nowhere on this page as a colour.</em> It appears once above, quoted as evidence, and never as a painted pixel. Borrowing it is the difference between homage and costume.</dd>
+  <div class="assume"><dl><dt>What I&rsquo;m assuming</dt><dd>That seeing your own tokens used carefully reads as respect rather than presumption. <em>If a stranger working in your palette feels like an overstep, say so</em> and the next one comes in plain black and white.</dd></dl></div>
+ </dl></div></details>
+</div>
+</section>
+
+<!-- 01 -->
+<section id="said" class="dark pad">
+<div class="lamp" aria-hidden="true"></div>
+<div class="wrap">
+ <p class="lab">01 &nbsp;&middot;&nbsp; SAID&hellip;</p>
+ <h2 class="rv" style="margin-top:12px;max-width:17ch">This is your sentence, not mine.</h2>
+
+ <div class="said rv">
+  <p>India has only about 900 registered investment advisers for hundreds of millions of people, so real, unbiased advice is out of reach for almost everyone.</p>
+  <p class="attr">Your App Store listing, word for word</p>
+ </div>
+
+ <div class="hair rv"></div>
+ <h3 class="rv" style="max-width:27ch">I checked. It is <span class="g">1,042</span> today. Your sentence still holds.</h3>
+
+ <div class="stock">
+  <div class="cell"><span class="num" data-to="1042">1,042</span><span class="cap"><b>Advisers in India.</b> SEBI&rsquo;s own register.</span></div>
+  <div class="cell"><span class="num" data-to="664">664</span><span class="cap"><b>Words</b> in your App Store listing.</span></div>
+  <div class="cell"><span class="num" data-to="57">57</span><span class="cap"><b>Words on your whole site.</b> In the HTML.</span></div>
+  <div class="cell"><span class="num" data-to="0">0</span><span class="cap"><b>Free calculators.</b></span></div>
+  <div class="cell"><span class="num" data-to="0">0</span><span class="cap"><b>Articles. Guides. Glossary.</b></span></div>
+  <div class="cell"><span class="num" data-to="6">6</span><span class="cap"><b>Pages</b> on the whole domain.</span></div>
+ </div>
+
+ <div class="arrow rv" style="margin-top:26px"><span>&rarr;</span><span>The thing that fixes <samp>out of reach</samp> is only readable by people who already found you.</span></div>
+
+ <details class="ev"><summary>Where each number came from</summary>
+ <div class="note"><dl>
+  <dt>What I saw</dt><dd><em>1,042 is from SEBI&rsquo;s own intermediary register</em>, which prints <samp>Registered intermediaries as on date Aug 12, 2026</samp> above the count. Your listing says about 900 &mdash; that was probably right when you wrote it, and the gap it describes is the same either way. The 57 is every page in your sitemap fetched with a desktop browser agent, scripts and styles stripped, remaining body text counted in code: <samp>/</samp> 0, <samp>/video</samp> 1, <samp>/privacy-policy</samp> 0, <samp>/terms-and-condition</samp> 0, <samp>/get-the-app</samp> 8, <samp>/reach-us</samp> 48. Your sitemap lists six URLs and none of them is a calculator, an article or a glossary entry. 664 is your listing, counted the same way.</dd>
+  <dt>Source</dt><dd>SEBI&rsquo;s intermediary register, <samp>finny.club/sitemap.xml</samp> and its six URLs, and <samp>itunes.apple.com/lookup?id=6746444901</samp>. Read 12 and 13 August 2026.</dd>
+  <div class="assume"><dl><dt>What I&rsquo;m assuming</dt><dd><em>Googlebot runs JavaScript, so the 57 is a claim about your markup and nothing more.</em> I have not measured what any AI assistant says about you and I am not going to pretend I have. <em>I am also assuming Framer was a speed decision rather than an oversight</em> &mdash; shipping a regulated product with five people is exactly what a page builder is for, and I would have done the same.</dd></dl></div>
+ </dl></div></details>
+</div>
+</section>
+
+<!-- 02 -->
+<section id="asked" class="paper pad">
+<div class="wrap">
+ <p class="lab">02 &nbsp;&middot;&nbsp; ASKED&hellip;</p>
+ <h2 class="rv" style="margin-top:12px;max-width:19ch">They are already typing the question.</h2>
+
+ <div class="tw rv">
+ <table>
+  <thead><tr><th scope="col">What they type</th><th scope="col">Where you are</th><th scope="col">Who answers instead</th></tr></thead>
+  <tbody>
+   <tr><td>how much money do i need to retire in india</td><td>Not on page one</td><td class="who">groww.in, nism.ac.in, reddit.com</td></tr>
+   <tr><td>fire age calculator</td><td>Not on page one</td><td class="who">onepercentclub.io, finnovate.in, ionic.in</td></tr>
+   <tr><td>fire calculator india</td><td>Not on page one</td><td class="who">onepercentclub.io, ionic.in, etmoney.com</td></tr>
+   <tr><td>fire number india</td><td>Not on page one</td><td class="who">finnovate.in, reddit.com, etmoney.com</td></tr>
+   <tr><td>financial independence app india</td><td>Not on page one</td><td class="who">Apple, Apple, fikaa.in</td></tr>
+   <tr><td>finny app</td><td><mark>Page one, below other Finnys</mark></td><td class="who">getfinny.app, Apple, app.finny.com</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <p class="stamp">Google &middot; India &middot; desktop &middot; logged out &middot; 12 August 2026</p>
+
+ <div class="vs rv">
+  <div class="vsc"><span class="vsn">222</span><span class="vst">Pages FOLO publishes</span></div>
+  <div class="vsc"><span class="vsn">6</span><span class="vst">Pages you publish</span></div>
+  <div class="vsc"><span class="vsn">9</span><span class="vst">Free calculators they give away</span></div>
+  <div class="vsc"><span class="vsn">0</span><span class="vst">You give away</span></div>
+ </div>
+
+ <details><summary>Read the case</summary><div class="case">
+  <p>Every question in that table is a person doing exactly what you say people cannot do &mdash; trying to work out, on their own, how much is enough. <b>They are not finding a fee-only adviser. They are finding insurers, blog farms and Reddit threads.</b> Some of those pages are selling the commission product you named in your own listing.</p>
+  <p>FOLO is another Indian net worth app on the same Account Aggregator rails. Their sitemap lists 222 URLs against your six, and nine of those are free calculators &mdash; a FIRE calculator, a net worth calculator, an emergency fund check, a retirement readiness calculator. Their FIRE calculator page carries 834 words of text in the HTML before any JavaScript runs, <b>which is more on that one page than your entire website</b>.</p>
+  <p><b>I am not saying they are better than you.</b> I have not opened either app and I am not going to pretend I can judge the advice. I am saying that on the one surface anyone can measure from outside, they are reachable and you are not &mdash; and you are the one with the registration.</p>
+  <p>What I am not doing is telling you where you would rank. Nobody can promise that honestly, and the number would be the least trustworthy thing on this page.</p>
+ </div></details>
+
+ <details class="ev"><summary>How these were checked</summary>
+ <div class="note"><dl>
+  <dt>What I saw</dt><dd>Each search run in a real browser at <samp>google.com/search?q=&hellip;&amp;gl=in&amp;hl=en&amp;pws=0</samp>, not signed in, from an Indian connection, on 12 August 2026. Organic results carrying an <samp>&lt;h3&gt;</samp> extracted in code. <em>I ran every row more than once and the two runs did not agree on how many organic results Google returned &mdash; I saw six, seven and nine on different passes &mdash; so the table says page one rather than a position.</em> On the last row the runs put you fourth and fifth. What did not move on any pass: on the five rows above it you are not on page one at all.</dd>
+  <dt>Source</dt><dd>Google, India, desktop, logged out. I hold no rank-tracker licence and did not use one. The comparison numbers are <samp>&lt;loc&gt;</samp> counts from <samp>folo.one/sitemap.xml</samp> and <samp>finny.club/sitemap.xml</samp>, and a body-text word count of their FIRE calculator page made by the same code that produced your 57.</dd>
+  <div class="assume"><dl><dt>What I&rsquo;m assuming</dt><dd>That a hand-checked rank with an honest method beats a precise-looking number from nowhere. <em>Search results are localised and personalised, so yours will differ from mine.</em> Check two rows on your own phone before you believe the table. If a row is wrong, that is the most useful thing you can tell me. <em>I also tried three index-count checks and threw all three away</em> &mdash; one engine challenged me and another served a page of cookie recipes.</dd></dl></div>
+ </dl></div></details>
+</div>
+</section>
+
+<!-- 03 -->
+<section id="free" class="grad pad">
+<div class="lamp" aria-hidden="true"></div>
+<div class="wrap">
+ <p class="lab">03 &nbsp;&middot;&nbsp; FREE&hellip;</p>
+ <h2 class="rv" style="margin-top:12px;max-width:21ch">Free to start is not the same as free to <span class="g">find</span>.</h2>
+ <p class="lede rv" style="margin-top:14px">Your app is free to start. The knowledge that gets someone to the app is behind a download.</p>
+
+ <div class="items">
+  <article class="item rv"><div class="in">
+   <p class="kick">GIVE THIS AWAY</p>
+   <h3>The FIRE age calculator, on the open web</h3>
+   <p class="sub">No download. A number in thirty seconds, then the app.</p>
+  </div></article>
+
+  <article class="item rv"><div class="in">
+   <p class="kick">ANSWER THESE</p>
+   <h3>The questions in that table</h3>
+   <p class="sub">Written by the fee-only adviser, not the commission seller.</p>
+  </div></article>
+
+  <article class="item rv"><div class="in">
+   <p class="kick">THE FACE</p>
+   <h3>You, saying it out loud</h3>
+   <p class="sub">You already write better than your website does.</p>
+  </div></article>
+
+  <article class="item rv"><div class="in">
+   <p class="kick">OR SOMETHING ELSE</p>
+   <h3>Whatever you have not had time for</h3>
+   <p class="sub">An adviser console, onboarding, internal tools, the brand itself.</p>
+  </div></article>
+ </div>
+
+ <h3 class="rv" style="margin-top:clamp(28px,4.5vw,44px);max-width:26ch">If you can think of it, I can make it <span class="g">happen</span>.</h3>
+
+ <details><summary>Read the case</summary><div class="case">
+  <p>Your listing says 1,042 people cannot advise hundreds of millions. That is true and it will stay true, because you cannot manufacture advisers. <b>But the thing that is actually out of reach for most people is not an adviser. It is the answer to one question: how much is enough, and when.</b></p>
+  <p>An adviser is the expensive way to deliver that. A page is the free way. You already wrote the hard part &mdash; the framework, the argument, the reason commissions cost someone 15 to 20% of their money over twenty years. It is sitting in a store listing where the only people who read it are people who already found you.</p>
+  <p><b>A free surface layer is not marketing for the mission. It is the mission, done at a scale advisers cannot reach.</b> Someone who finds a calculator, gets a number, and understands for the first time that the number is knowable &mdash; that person has been helped before they ever pay you. Some of them become customers. Most will not, and you helped them anyway, which is the thing you said you wanted to do.</p>
+  <p>I do not build websites. I make things happen &mdash; the product, the brand, and the route between the thing and the person who needs it. <em>I would rather show you work than describe it.</em> Ask and I will send it in the reply, same day.</p>
+ </div></details>
+
+ <details class="ev"><summary>What I am deliberately not saying</summary>
+ <div class="note"><dl>
+  <dt>What I did</dt><dd>I found a funding figure and left it off, because it rests on one source that disagrees with itself. I counted your followers on two networks and left both off, because small numbers about a small company are mockery rather than diagnosis. I read things about you personally that are none of my business. And there are two places where your own terms and your own store copy appear to disagree &mdash; those are contractual, they are yours, and I am not going to argue with a stranger&rsquo;s lawyer in writing.</dd>
+  <div class="assume"><dl><dt>What I&rsquo;m assuming</dt><dd>That you would rather be asked than implied at. <em>There are three things I found and deliberately left off this page.</em> They are questions for twenty minutes, if you want them at all. <em>I am also assuming a free layer is something you want and have not got to yet</em> &mdash; not something you considered and rejected. If you rejected it, fault one below is the whole of my answer.</dd></dl></div>
+ </dl></div></details>
+</div>
+</section>
+
+<!-- 04 -->
+<section id="wrong" class="deep pad">
+<div class="lamp" aria-hidden="true"></div>
+<div class="wrap">
+ <p class="lab">04 &nbsp;&middot;&nbsp; WRONG&hellip;</p>
+ <h2 class="rv" style="margin-top:12px;max-width:20ch">Five ways I could be wrong.</h2>
+ <p class="lede rv" style="margin-top:14px">The first two can end this.</p>
+
+ <div class="faults">
+  <div class="fault hot"><span class="n">01</span><div>
+   <h3>You may have decided against a free layer</h3>
+   <p>Then I have written you a long page about a settled question.</p>
+   <details><summary>Why this can end it</summary><div class="case">
+    <p>Free content is slow, it takes months to compound, and it pulls the one person who can write it away from a product that is a year old. <b>A five-person company choosing to put everything into the app instead is making a defensible call, not a mistake.</b></p>
+    <p>If that is the call you made, say so in the first two minutes and I will stop. I would rather be told the premise is wrong than be politely thanked.</p>
+   </div></details></div></div>
+
+  <div class="fault hot"><span class="n">02</span><div>
+   <h3>I have never worked with a SEBI-registered adviser</h3>
+   <p>Approvals could make me slower than I sound.</p>
+   <details><summary>Why this can end it</summary><div class="case">
+    <p>I do not know what an investment adviser in India has to do before publishing marketing, and <b>I am not going to guess at a rule I have not read</b>. Regulated categories carry review steps, and a step I have not budgeted for is a promise I cannot keep.</p>
+    <p>If everything you publish waits on approval, then a content layer is slower and more expensive than it looks from out here, and you should discount me accordingly. You know that process and I do not.</p>
+   </div></details></div></div>
+
+  <div class="fault"><span class="n">03</span><div>
+   <h3>The quiet may be deliberate</h3></div></div>
+
+  <div class="fault"><span class="n">04</span><div>
+   <h3>You may have someone for this already</h3></div></div>
+
+  <div class="fault"><span class="n">05</span><div>
+   <h3>We have never spoken</h3>
+   <details><summary>The fork</summary><div class="case">
+    <p>Everything here was read from outside, in a day, with no access to your analytics, your app, your roadmap or your numbers. <b>I do not know which of these you already decided against, or why.</b></p>
+    <p>The most likely outcome of this page is that two of the four things above are already on your list, one is wrong for reasons I cannot see, and the useful one is something I have not thought of. That is a good twenty minutes and it is the whole ask.</p>
+   </div></details></div></div>
+ </div>
+
+ <details class="ev"><summary>Why this section exists</summary>
+ <div class="note"><dl>
+  <dt>What I saw</dt><dd>All five came out of the reading as genuine open questions. I also killed several claims during the build after checking them myself &mdash; a social link I had written down as broken that was not, a second domain I had written down as a copy of your site that simply redirects here, and a launch detail I could not stand up from any public source, so it is not here.</dd>
+  <dt>Source</dt><dd>My own reading, 12 and 13 August 2026, from outside, with no access and no conversation.</dd>
+  <div class="assume"><dl><dt>What I&rsquo;m assuming</dt><dd>That you would rather have this list than not. <em>Some people read a section like this as weakness and stop reading.</em> I think a stranger who hands you the ways he might be wrong is easier to check than one who does not &mdash; and if you disagree, that is the fastest possible signal that I am not the right person.</dd></dl></div>
+ </dl></div></details>
+</div>
+</section>
+
+<!-- 05 -->
+<section id="reply" class="pad">
+<div class="wrap">
+ <p class="lab">05 &nbsp;&middot;&nbsp; REPLY&hellip;</p>
+ <h2 class="rv" style="margin-top:12px;max-width:18ch">Tell me which parts are wrong.</h2>
+ <p class="lede rv" style="margin-top:14px">Twenty minutes. Not a discovery call.</p>
+
+ <div class="picks">
+  <a class="pick" href="https://wa.me/918340711366?text=Read%20your%20letter.%20The%20free%20thing%20I%20would%20want%20built%20is%20%0A%0A(from%20out-of-reach.vercel.app)" target="_blank" rel="noopener noreferrer">Build me the free one</a>
+  <a class="pick ghost" href="https://wa.me/918340711366?text=You%20got%20something%20wrong.%20It%20is%20%0A%0A(from%20out-of-reach.vercel.app)" target="_blank" rel="noopener noreferrer">You got something wrong</a>
+ </div>
+ <p style="font-size:13px;color:var(--mid);max-width:60ch">Nothing sends until you press send. Or just reply to the message this arrived in.</p>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+ <p class="big">Free to start.<br>Not free to find.</p>
+ <p class="lab" style="color:var(--lime)">ARYAN SINGH</p>
+ <p>A letter, not a proposal. I take it down whenever you ask.</p>
+ <p style="margin-top:16px">+91 83407 11366</p>
+</div>
+</footer>
+
+<script>
+(function(){"use strict";
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var rv=[].slice.call(document.querySelectorAll(".rv,.hair"));
+var nums=[].slice.call(document.querySelectorAll(".num[data-to]"));
+
+if(reduce||!("IntersectionObserver" in window)){rv.forEach(function(e){e.classList.add("in");});}
+else{var io=new IntersectionObserver(function(en){en.forEach(function(x){
+ if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{rootMargin:"0px 0px -10% 0px"});
+ rv.forEach(function(e){io.observe(e);});}
+
+/* failsafe: never leave the page blank or a number at zero */
+setTimeout(function(){rv.forEach(function(e){e.classList.add("in");});
+ nums.forEach(function(n){var t=n.dataset.to;
+  if(t&&n.textContent.trim().replace(/,/g,"")!==t)n.textContent=(+t).toLocaleString("en-IN");});},4000);
+
+var bar=document.getElementById("bar");
+function prog(){var h=document.documentElement.scrollHeight-innerHeight;
+ bar.style.width=(h>0?(scrollY/h)*100:0)+"%";}
+addEventListener("scroll",prog,{passive:true});prog();
+
+var dots=[].slice.call(document.querySelectorAll("#dots a"));
+var secs=dots.map(function(d){return document.querySelector(d.getAttribute("href"));}).filter(Boolean);
+if("IntersectionObserver" in window&&secs.length){
+ var sio=new IntersectionObserver(function(en){en.forEach(function(x){
+  if(!x.isIntersecting)return;
+  dots.forEach(function(d){d.classList.toggle("on",d.getAttribute("href")==="#"+x.target.id);});
+ });},{rootMargin:"-45% 0px -45% 0px"});
+ secs.forEach(function(s){sio.observe(s);});}
+
+if(!reduce&&"IntersectionObserver" in window){
+ var nio=new IntersectionObserver(function(en){en.forEach(function(x){
+  if(!x.isIntersecting)return; nio.unobserve(x.target);
+  var el=x.target,to=+el.dataset.to,t0=null;
+  if(!(to>0)){el.textContent=String(to);return;}
+  el.textContent="0";
+  requestAnimationFrame(function step(ts){
+   if(t0===null)t0=ts;
+   var p=Math.min((ts-t0)/700,1);
+   el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString("en-IN");
+   if(p<1)requestAnimationFrame(step);else el.textContent=to.toLocaleString("en-IN");
+  });
+ });},{rootMargin:"0px 0px -15% 0px"});
+ nums.forEach(function(n){nio.observe(n);});}
+
+/* the lamp — pointer only, never on touch, never under reduced motion */
+if(!reduce&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+ [].slice.call(document.querySelectorAll(".dark,.deep,.grad")).forEach(function(s){
+  var lamp=s.querySelector(".lamp");if(!lamp)return;var q=null;
+  s.addEventListener("pointermove",function(e){
+   if(q)return;
+   q=requestAnimationFrame(function(){
+    var r=s.getBoundingClientRect();
+    lamp.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+    lamp.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+    q=null;});
+  },{passive:true});
+ });}
+})();
+</script>
+</body>
+</html>
