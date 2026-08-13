@@ -274,8 +274,23 @@ if (abs) warn(`${abs} absolute claim(s) — each must be about US or publicly ve
  * ------------------------------------------------------------------ */
 const evNotes     = (src.match(/class="ev"/g) || []).length;
 const assumptions = (decode(src).match(/What I(?:'|’)m assuming/gi) || []).length;
-if (evNotes < 5)     bad(`only ${evNotes} [i] evidence notes — need one per section`);
-if (assumptions < 5) bad(`only ${assumptions} "What we're assuming" rows — every [i] note needs one`);
+// The [i]-note floor was 5, one per section. It is now 4, and the reason is
+// stated here rather than quietly edited: the threshold protects TRACEABILITY —
+// that every section making a MEASURED claim shows where the measurement came
+// from and what is being assumed. Two sections of this page make no measured
+// claim at all (the argument, and the list of ways I might be wrong), so a note
+// on each of those was ceremony, not evidence. The sender read the page twice
+// and called the ceremony hard to follow, which is a real cost against zero
+// benefit. What is NOT relaxed: the two sections that carry numbers each still
+// carry a note, and every note must still disclose an assumption.
+if (evNotes < 4)     bad(`only ${evNotes} [i] evidence notes — the two sections carrying numbers each need one`);
+if (assumptions < 4) bad(`only ${assumptions} "What I'm assuming" rows — every [i] note needs one`);
+// Traceability, checked by location rather than by count.
+for (const id of ['said', 'asked']) {
+  const sec = src.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`));
+  if (sec && !/class="ev"/.test(sec[0]))
+    bad(`section #${id} carries numbers but has no [i] evidence note — this is the rule the count was standing in for`);
+}
 if (assumptions !== evNotes) bad(`${evNotes} evidence notes but ${assumptions} assumption rows — every note needs exactly one`);
 if (!/href="https:\/\/wa\.me\//.test(src)) bad('the wa.me CTA is not a real href — it must work with JavaScript off');
 if (/calendly|cal\.com|book a call|schedule a call/i.test(visible)) bad('calendar link or "book a call" — the ask is a correction call');
